@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome Page (Fixed)</title>
+</head>
+<body>
+  <h1 id="welcome">(no message yet)</h1>
+  <button id="welcomeBtn">Click Me</button>
+
+  <script>
+    // Wait until DOM is fully loaded before attaching handlers
+    document.addEventListener('DOMContentLoaded', function () {
+      const btn = document.getElementById('welcomeBtn');
+      const h1 = document.getElementById('welcome');
+
+      function showMessage() {
+        h1.innerText = 'Welcome to My Simple Page!';
+      }
+
+      // Attach event listener (preferred over inline onclick)
+      btn.addEventListener('click', function () {
+        try {
+          showMessage();
+        } catch (err) {
+          console.error('Error while running showMessage:', err);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
